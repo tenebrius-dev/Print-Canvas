@@ -1,6 +1,5 @@
 import type { InputHTMLAttributes, FC } from 'react';
 import { useState } from 'react';
-import '../index.css';
 
 interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   label: string;

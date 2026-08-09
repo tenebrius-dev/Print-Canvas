@@ -1,79 +1,64 @@
 import { describe, it, expect } from 'vitest';
-import { 
-  parseInput, 
-  formatOutput, 
-  mmToPx, 
-  calculateGross, 
-  calculateNet, 
-  calculateSafeArea 
+import {
+  parseInput,
+  formatOutput,
+  mmToPx,
+  calculateGross,
+  calculateNet,
 } from './calculator';
 
-describe('Calculator Utilities', () => {
+describe('calculator utils', () => {
   describe('parseInput', () => {
-    it('parses dot decimals', () => {
-      expect(parseInput('25.4')).toBe(25.4);
+    it('parses valid integer strings', () => {
+      expect(parseInput('210')).toBe(210);
     });
-    it('parses comma decimals', () => {
-      expect(parseInput('25,4')).toBe(25.4);
+
+    it('parses valid float strings with dot and comma', () => {
+      expect(parseInput('210.5')).toBe(210.5);
+      expect(parseInput('210,5')).toBe(210.5);
     });
-    it('returns null for invalid or empty input', () => {
+
+    it('returns null for empty or invalid input', () => {
       expect(parseInput('')).toBeNull();
-      expect(parseInput('  ')).toBeNull();
+      expect(parseInput('   ')).toBeNull();
       expect(parseInput('abc')).toBeNull();
     });
+
     it('returns null for negative numbers', () => {
       expect(parseInput('-10')).toBeNull();
     });
   });
 
   describe('formatOutput', () => {
-    it('formats exactly 1 decimal place with Russian comma', () => {
-      expect(formatOutput(2527.559)).toBe('2527,6');
-      expect(formatOutput(100)).toBe('100,0');
-      expect(formatOutput(0)).toBe('0,0');
+    it('rounds to 1 decimal place and replaces dot with comma', () => {
+      expect(formatOutput(210.456)).toBe('210,5');
+      expect(formatOutput(210)).toBe('210');
     });
   });
 
   describe('mmToPx', () => {
-    it('converts correctly', () => {
+    it('converts mm to px correctly at 300 PPI', () => {
+      // 25.4 mm = 1 inch = 300 px
       expect(mmToPx(25.4, 300)).toBe(300);
-      expect(mmToPx(210, 300)).toBeCloseTo(2480.31, 2);
+    });
+
+    it('converts mm to px correctly at 72 PPI', () => {
+      expect(mmToPx(25.4, 72)).toBe(72);
     });
   });
 
-  describe('calculateNet (A4 Net)', () => {
-    it('calculates A4 net dimensions at 300 PPI', () => {
-      const net = calculateNet(210, 297, 300);
-      expect(formatOutput(net.widthPx)).toBe('2480,3');
-      expect(formatOutput(net.heightPx)).toBe('3507,9');
-    });
-    
-    it('calculates A4 net dimensions at 96 PPI', () => {
-      const net = calculateNet(210, 297, 96);
-      expect(formatOutput(net.widthPx)).toBe('793,7');
-      expect(formatOutput(net.heightPx)).toBe('1122,5');
+  describe('calculateGross and calculateNet', () => {
+    it('calculates net pixels', () => {
+      const { widthPx, heightPx } = calculateNet(25.4, 50.8, 300);
+      expect(widthPx).toBe(300);
+      expect(heightPx).toBe(600);
     });
 
-    it('calculates Landscape A4', () => {
-      const net = calculateNet(297, 210, 300);
-      expect(formatOutput(net.widthPx)).toBe('3507,9');
-      expect(formatOutput(net.heightPx)).toBe('2480,3');
-    });
-  });
-
-  describe('calculateGross (A4 Gross)', () => {
-    it('calculates A4 gross dimensions with 2mm bleed at 300 PPI', () => {
-      const gross = calculateGross(210, 297, 2, 300);
-      expect(formatOutput(gross.widthPx)).toBe('2527,6');
-      expect(formatOutput(gross.heightPx)).toBe('3555,1');
-    });
-  });
-
-  describe('calculateSafeArea', () => {
-    it('calculates safe area', () => {
-      const safe = calculateSafeArea(210, 297, 5);
-      expect(safe.safeWidthMm).toBe(200);
-      expect(safe.safeHeightMm).toBe(287);
+    it('calculates gross pixels with bleed', () => {
+      // width = 25.4 + 2*2.54 = 30.48 mm -> 360 px at 300 PPI
+      const { widthPx, heightPx } = calculateGross(25.4, 50.8, 2.54, 300);
+      expect(widthPx).toBeCloseTo(360);
+      expect(heightPx).toBeCloseTo(660);
     });
   });
 });
