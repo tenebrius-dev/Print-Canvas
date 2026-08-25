@@ -36,7 +36,7 @@
   - Pixel-perfect, symmetric Safe Area coordinate positioning.
 
 - 🎯 **Dynamic DPI Scaling:**
-  - Presets for **72, 96, 150, 300, and 600 DPI** with real-time millimeter-to-pixel conversions.
+  - Presets for **72, 96, 150, and 300 DPI** with real-time millimeter-to-pixel conversions.
 
 - 📖 **Multi-Page & Facing Spreads:**
   - Bulk page generation arranged horizontally or vertically with custom gap spacing.
@@ -117,7 +117,7 @@
   - Абсолютно симметричное позиционирование Safe Area с точностью до 0.5 пикселя.
 
 - 🎯 **Динамический пересчет DPI:**
-  - Пресеты **72, 96, 150, 300 и 600 DPI** с мгновенным переводом миллиметров в точные пиксели холста Figma.
+  - Пресеты **72, 96, 150 и 300 DPI** с мгновенным переводом миллиметров в точные пиксели холста Figma.
 
 - 📖 **Многостраничные макеты и развороты:**
   - Создание нескольких страниц сразу с горизонтальным или вертикальным расположением и настраиваемым отступом.

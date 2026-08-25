@@ -14,8 +14,6 @@ Added **Booklets & Brochures** (Bi-fold and Tri-fold spreads with automatic fold
 Independent control for Top, Bottom, Inside/Left, and Outside/Right.
 Dedicated **Fold Margins** for multi-panel folded brochures.
 Intelligent spine bleed suppression for facing pages.
-
-🎯 **600 DPI Ultra-High Resolution:** Added 600 DPI preset for fine art & high-precision print production.
 🔗 **Proportional Aspect Ratio Lock:** Scale custom dimensions while maintaining exact proportions (with orientation flip recalculation).
 📖 **Facing Pages Enhancements:** Added support for **Single First Page (Cover)** in multi-page booklet layouts.
 🎨 **Figma UI3 Redesign:** Complete UI overhaul compliant with native Figma UI3 tokens and Dark/Light theme switching.
@@ -41,7 +39,7 @@ Whether you're designing business cards, flyers, bi-fold/tri-fold brochures, or 
 **Booklets & Brochures:** Multi-page booklets, Bi-fold, and Tri-fold spreads with automatic fold guidelines.
 **Custom Formats:** Enter any custom dimensions with locked proportional aspect ratio scaling.
 
-🎯 **Dynamic DPI Scaling:** Accurate conversions for **72, 96, 150, 300, and 600 DPI** to match any screen preview or ultra-high-resolution print output.
+🎯 **Dynamic DPI Control:** Accurate conversions for **72, 96, 150, and 300 DPI** (default: `72 DPI`) or enter custom values.
 
 ✂️ **Advanced 4-Side Bleed & Margin Controls:**
 Independent or linked control for Top, Bottom, Inside/Left, and Outside/Right.
