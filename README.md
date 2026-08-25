@@ -96,7 +96,7 @@
 ---
 
 <p align="right">
-  <a href="#languages">🌐 Switch Language / Выбрать язык</a> &nbsp;•&nbsp; <a href="#top">⬆ Back to Top</a>
+  <a href="#top">⬆ Back to Top</a>
 </p>
 
 ---
@@ -179,7 +179,7 @@
 ---
 
 <p align="right">
-  <a href="#languages">🌐 Выбрать язык / Switch Language</a> &nbsp;•&nbsp; <a href="#top">⬆ Наверх</a>
+  <a href="#top">⬆ Наверх</a>
 </p>
 
 ---
