@@ -30,6 +30,9 @@ const sizeCss = await text("tokens/ui3.sizing.css");
 const effectCss = await text("tokens/ui3.effects.css");
 const runtimeCss = await text("src/ui3-runtime.css");
 const dropdownCss = await text("src/ui3-dropdown.css");
+const indexCss = await text("src/index.css");
+const primitivesCss = await text("src/ui3-primitives.css");
+const primitivesTs = await text("src/ui3-primitives.ts");
 
 assert(snapshot.inventory.colorVariables === 946, "Expected 946 color variables.");
 assert(snapshot.inventory.colorModes === 8, "Expected 8 color modes.");
@@ -64,6 +67,65 @@ assert(
   declarationCount(effectCss, "--ui3-elevation-") === snapshot.inventory.effectStyles,
   "Generated effect CSS declaration count does not match snapshot.",
 );
+assert(indexCss.includes('@import "./ui3-primitives.css";'), "src/index.css does not expose the UI3 primitives stylesheet.");
+for (const contract of [
+  ".ui3-stack",
+  ".ui3-button",
+  ".ui3-icon-button",
+  ".ui3-badge",
+  ".ui3-avatar",
+  ".ui3-field",
+  ".ui3-dropdown-popover",
+  ".ui3-menu",
+  ".ui3-checkbox",
+  ".ui3-radio",
+  ".ui3-switch",
+  ".ui3-tabs",
+  ".ui3-segmented",
+  ".ui3-slider",
+  ".ui3-modal",
+  ".ui3-tooltip",
+  ".ui3-notice",
+  ".ui3-comment-composer",
+  ".ui3-progress",
+  ":focus-visible",
+  "[aria-disabled",
+  "[aria-selected",
+]) {
+  assert(primitivesCss.includes(contract), "UI3 primitives CSS is missing contract " + contract + ".");
+}
+for (const factory of [
+  "createSvgIcon",
+  "createButton",
+  "createIconButton",
+  "createBadge",
+  "createAvatar",
+  "createChit",
+  "createVariableChip",
+  "createTextInput",
+  "createNumericInput",
+  "createColorInput",
+  "createComboInput",
+  "createDropdown",
+  "createMenu",
+  "createCheckbox",
+  "createRadio",
+  "createSwitch",
+  "createTabs",
+  "createSegmentedControl",
+  "createSlider",
+  "createModal",
+  "createTooltip",
+  "createNotification",
+  "createVisualBell",
+  "createComment",
+  "createCommentComposer",
+  "createProgress",
+]) {
+  assert(primitivesTs.includes(`function ${factory}`) || primitivesTs.includes(`export function ${factory}`), "UI3 primitives TypeScript is missing factory " + factory + ".");
+}
+assert(primitivesTs.includes("export const ui3Primitives"), "UI3 primitives TypeScript is missing the aggregate export.");
+assert(!/#[0-9a-f]{3,8}\b/i.test(primitivesCss), "UI3 primitives CSS contains a hard-coded color.");
 for (const contract of [
   "--ui3-dropdown-bg",
   "--ui3-dropdown-text",

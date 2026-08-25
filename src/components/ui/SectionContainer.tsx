@@ -5,8 +5,18 @@ interface SectionContainerProps {
   gap?: number;
 }
 
-export const SectionContainer: FC<SectionContainerProps> = ({ children, gap = 16 }) => (
-  <div style={{ padding: '0 16px 16px 16px', display: 'flex', flexDirection: 'column', gap: `${gap}px` }}>
+export const SectionContainer: FC<SectionContainerProps> = ({ children, gap = 12 }) => (
+  <div style={{ 
+    paddingTop: 0,
+    paddingBottom: '16px',
+    paddingLeft: '16px',
+    paddingRight: '16px',
+    margin: 0,
+    display: 'flex', 
+    flexDirection: 'column', 
+    gap: `${gap}px`,
+    boxSizing: 'border-box'
+  }}>
     {children}
   </div>
 );

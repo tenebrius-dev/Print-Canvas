@@ -50,3 +50,44 @@ html, body {
   background-color: #454545 !important;
   border-color: #6A6A6A !important;
 }
+
+.btn-primary {
+  background-color: var(--ui3-bg-brand);
+  color: var(--ui3-text-on-brand);
+  border: none;
+  padding: 0 12px;
+  height: 32px;
+  border-radius: var(--ui3-size-radius-radius-medium, 5px);
+  font-weight: var(--ui3-type-body-medium-fontweight);
+  font-size: var(--ui3-type-body-medium-fontsize);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: background-color 0.1s ease, filter 0.1s ease;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:active { opacity: 0.85; }
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ui3-text);
+  border: 1px solid var(--ui3-border-strong);
+  padding: 0 12px;
+  height: 32px;
+  border-radius: var(--ui3-size-radius-radius-medium, 5px);
+  font-weight: var(--ui3-type-body-medium-fontweight);
+  font-size: var(--ui3-type-body-medium-fontsize);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: background-color 0.1s ease;
+}
+.btn-secondary:hover { background-color: var(--ui3-bg-hover); }
+.btn-secondary:active { opacity: 0.8; }
+

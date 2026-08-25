@@ -948,7 +948,12 @@
   --ui3-color-yellow-900: #DD940E;
 }
 
-.ui3-theme-dark {
+.ui3-theme-dark,
+.figma-dark,
+html.figma-dark,
+body.figma-dark,
+:root.figma-dark,
+[data-theme="dark"] {
   --ui3-color-bg-bg-assistive: var(--ui3-color-bg-assistive-default);
   --ui3-color-bg-bg-brand: var(--ui3-color-bg-brand-default);
   --ui3-color-bg-bg-danger: var(--ui3-color-bg-danger-default);
@@ -1080,7 +1085,7 @@
   --ui3-color-bg-menu-selected-tertiary: var(--ui3-color-pale-blue-800);
   --ui3-color-bg-menu-tertiary: var(--ui3-color-grey-600);
   --ui3-color-bg-selected-default: var(--ui3-color-pale-blue-700);
-  --ui3-color-bg-selected-hover: var(--ui3-color-pale-blue-600);
+  --ui3-color-bg-selected-hover: var(--ui3-color-pale-blue-800);
   --ui3-color-bg-selected-onselected: var(--ui3-color-pale-blue-500);
   --ui3-color-bg-selected-onselected-hover: var(--ui3-color-bg-selected-onselected);
   --ui3-color-bg-selected-onselected-pressed: var(--ui3-color-bg-selected-onselected);

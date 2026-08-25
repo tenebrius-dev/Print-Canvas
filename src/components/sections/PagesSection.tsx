@@ -8,11 +8,12 @@ import { Input } from '../Input';
 import { DirectionVerticalIcon, DirectionHorizontalIcon } from '../Icons';
 
 interface PagesSectionProps {
-  t: Record<string, string>;
+  t: import("../../i18n").Dict;
   lang: Lang;
   pagesCount: string;
   pagesDirection: 'vertical' | 'horizontal';
   pagesGap: string;
+  disabled?: boolean;
   onPagesCountChange: (val: string) => void;
   onPagesDirectionChange: (val: 'vertical' | 'horizontal') => void;
   onPagesGapChange: (val: string) => void;
@@ -24,6 +25,7 @@ export const PagesSection: FC<PagesSectionProps> = ({
   pagesCount,
   pagesDirection,
   pagesGap,
+  disabled = false,
   onPagesCountChange,
   onPagesDirectionChange,
   onPagesGapChange,
@@ -48,6 +50,7 @@ export const PagesSection: FC<PagesSectionProps> = ({
               unit={countUnit}
               value={pagesCount}
               onChange={onPagesCountChange}
+              disabled={disabled}
             />
           </div>
           <div style={{ width: '86px', display: 'flex', flexDirection: 'column' }}>

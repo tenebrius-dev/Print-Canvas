@@ -30,9 +30,9 @@ describe('calculator utils', () => {
   });
 
   describe('formatOutput', () => {
-    it('rounds to 1 decimal place and replaces dot with comma', () => {
-      expect(formatOutput(210.456)).toBe('210,5');
-      expect(formatOutput(210)).toBe('210');
+    it('rounds to integer', () => {
+      expect(formatOutput(210.456)).toBe('210');
+      expect(formatOutput(210.5)).toBe('211');
     });
   });
 
@@ -55,8 +55,9 @@ describe('calculator utils', () => {
     });
 
     it('calculates gross pixels with bleed', () => {
-      // width = 25.4 + 2*2.54 = 30.48 mm -> 360 px at 300 PPI
-      const { widthPx, heightPx } = calculateGross(25.4, 50.8, 2.54, 300);
+      // width = 25.4 + 2.54 + 2.54 = 30.48 mm -> 360 px at 300 PPI
+      const bleed = { top: 2.54, bottom: 2.54, inside: 2.54, outside: 2.54 };
+      const { widthPx, heightPx } = calculateGross(25.4, 50.8, bleed, 300);
       expect(widthPx).toBeCloseTo(360);
       expect(heightPx).toBeCloseTo(660);
     });

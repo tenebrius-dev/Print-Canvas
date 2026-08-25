@@ -6,7 +6,7 @@ import { SegmentedControl } from '../ui/SegmentedControl';
 import { Input } from '../Input';
 
 interface DpiSectionProps {
-  t: Record<string, string>;
+  t: import("../../i18n").Dict;
   dpi: string;
   onDpiChange: (val: string) => void;
 }

@@ -17,6 +17,22 @@
   --ui3-bg-success: var(--figma-color-bg-success, var(--ui3-color-bg-success-default));
   --ui3-bg-warning: var(--figma-color-bg-warning, var(--ui3-color-bg-warning-default));
   --ui3-bg-selected: var(--figma-color-bg-selected, var(--ui3-color-bg-selected-default));
+  --ui3-bg-selected-hover: var(--figma-color-bg-selected-hover, var(--ui3-color-bg-selected-hover));
+  --ui3-bg-selected-secondary: var(--figma-color-bg-selected-secondary, var(--ui3-color-bg-selected-secondary));
+  --ui3-bg-disabled: var(--figma-color-bg-disabled, var(--ui3-color-bg-disabled-default));
+  --ui3-bg-toolbar: var(--figma-color-bg-toolbar, var(--ui3-color-bg-toolbar-default));
+  --ui3-bg-brand-tertiary: var(--ui3-color-bg-brand-tertiary);
+  --ui3-bg-danger-hover: var(--figma-color-bg-danger-hover, var(--ui3-color-bg-danger-hover));
+  --ui3-bg-danger-pressed: var(--figma-color-bg-danger-pressed, var(--ui3-color-bg-danger-pressed));
+  --ui3-bg-danger-tertiary: var(--ui3-color-bg-danger-tertiary);
+  --ui3-bg-success-hover: var(--figma-color-bg-success-hover, var(--ui3-color-bg-success-hover));
+  --ui3-bg-success-pressed: var(--figma-color-bg-success-pressed, var(--ui3-color-bg-success-pressed));
+  --ui3-bg-success-tertiary: var(--ui3-color-bg-success-tertiary);
+  --ui3-bg-warning-tertiary: var(--ui3-color-bg-warning-tertiary);
+  --ui3-bg-component-tertiary: var(--ui3-color-bg-component-tertiary);
+  --ui3-bg-figjam: var(--figma-color-bg-figjam, var(--ui3-color-bg-figjam-default));
+  --ui3-bg-figjam-hover: var(--figma-color-bg-figjam-hover, var(--ui3-color-bg-figjam-hover));
+  --ui3-bg-figjam-tertiary: var(--ui3-color-bg-figjam-tertiary);
 
   --ui3-text: var(--figma-color-text, var(--ui3-color-text-default-default));
   --ui3-text-secondary: var(--figma-color-text-secondary, var(--ui3-color-text-default-secondary));
@@ -26,7 +42,10 @@
   --ui3-text-danger: var(--figma-color-text-danger, var(--ui3-color-text-danger-default));
   --ui3-text-success: var(--figma-color-text-success, var(--ui3-color-text-success-default));
   --ui3-text-warning: var(--figma-color-text-warning, var(--ui3-color-text-warning-default));
+  --ui3-text-component: var(--figma-color-text-component, var(--ui3-color-text-component-default));
+  --ui3-text-figjam: var(--figma-color-text-figjam, var(--ui3-color-text-figjam-default));
   --ui3-text-on-brand: var(--figma-color-text-onbrand, var(--ui3-color-text-brand-onbrand));
+  --ui3-text-menu-danger: var(--figma-color-text-menu-danger, var(--ui3-color-text-menu-danger));
 
   --ui3-icon: var(--figma-color-icon, var(--ui3-color-icon-default-default));
   --ui3-icon-secondary: var(--figma-color-icon-secondary, var(--ui3-color-icon-default-secondary));
@@ -36,12 +55,14 @@
   --ui3-icon-danger: var(--figma-color-icon-danger, var(--ui3-color-icon-danger-default));
   --ui3-icon-success: var(--figma-color-icon-success, var(--ui3-color-icon-success-default));
   --ui3-icon-warning: var(--figma-color-icon-warning, var(--ui3-color-icon-warning-default));
+  --ui3-icon-figjam: var(--figma-color-icon-figjam, var(--ui3-color-icon-figjam-default));
   --ui3-icon-on-brand: var(--figma-color-icon-onbrand, var(--ui3-color-icon-brand-onbrand));
 
   --ui3-border: var(--figma-color-border, var(--ui3-color-border-default-default));
   --ui3-border-strong: var(--figma-color-border-strong, var(--ui3-color-border-default-strong));
   --ui3-border-selected: var(--figma-color-border-selected, var(--ui3-color-border-selected-default));
   --ui3-border-danger: var(--figma-color-border-danger-strong, var(--ui3-color-border-danger-strong));
+  --ui3-border-menu: var(--figma-color-border-menu, var(--ui3-color-border-menu-default));
 
   --ui3-font-ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ui3-font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -131,4 +152,3 @@ select {
   line-height: var(--ui3-type-heading-small-lineheight);
   letter-spacing: var(--ui3-type-heading-small-letterspacing);
 }
-

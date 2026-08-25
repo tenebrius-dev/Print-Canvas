@@ -5,7 +5,7 @@ import { formatOutput } from '../../utils/calculator';
 import { getCreateButtonText } from '../../i18n';
 
 interface ResultsSectionProps {
-  t: Record<string, string>;
+  t: import("../../i18n").Dict;
   lang: Lang;
   grossW: number;
   grossH: number;
@@ -13,6 +13,7 @@ interface ResultsSectionProps {
   netH: number;
   pagesCount: string;
   onCreateFrame: (isNet: boolean) => void;
+  justCreated?: boolean;
 }
 
 export const ResultsSection: FC<ResultsSectionProps> = ({
@@ -24,30 +25,27 @@ export const ResultsSection: FC<ResultsSectionProps> = ({
   netH,
   pagesCount,
   onCreateFrame,
+  justCreated
 }) => {
   const count = parseInt(pagesCount) || 1;
 
   return (
-    <section style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '16px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '16px' }}>
+      
       {/* Gross (with bleeds) */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <GroupLabel align="center">{t.format_bleedbox}</GroupLabel>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '8px' }}>
-          <span style={{ fontSize: 'var(--ui3-type-body-large-strong-fontsize)', lineHeight: 'var(--ui3-type-body-large-strong-lineheight)', fontWeight: 'var(--ui3-type-body-large-strong-fontweight)', color: 'var(--ui3-text)' }}>{formatOutput(grossW)}</span>
+          <span style={{ fontSize: 'var(--ui3-type-body-large-fontsize)', lineHeight: 'var(--ui3-type-body-large-lineheight)', fontWeight: 'var(--ui3-type-body-large-strong-fontweight)', color: 'var(--ui3-text)' }}>{formatOutput(grossW)}</span>
           <span style={{ fontSize: 'var(--ui3-type-body-medium-fontsize)', color: 'var(--ui3-text-tertiary)' }}>×</span>
-          <span style={{ fontSize: 'var(--ui3-type-body-large-strong-fontsize)', lineHeight: 'var(--ui3-type-body-large-strong-lineheight)', fontWeight: 'var(--ui3-type-body-large-strong-fontweight)', color: 'var(--ui3-text)' }}>{formatOutput(grossH)}</span>
+          <span style={{ fontSize: 'var(--ui3-type-body-large-fontsize)', lineHeight: 'var(--ui3-type-body-large-lineheight)', fontWeight: 'var(--ui3-type-body-large-strong-fontweight)', color: 'var(--ui3-text)' }}>{formatOutput(grossH)}</span>
           <span style={{ fontSize: 'var(--ui3-type-body-small-fontsize)', color: 'var(--ui3-text-secondary)', marginLeft: '4px' }}>{t.px}</span>
         </div>
         <button
+          className="btn-primary"
           onClick={() => onCreateFrame(false)}
-          style={{
-            backgroundColor: 'var(--ui3-bg-brand)', color: 'var(--ui3-text-on-brand)',
-            border: 'none', padding: '0 12px', height: '32px', borderRadius: 'var(--ui3-size-radius-radius-medium, 5px)', fontWeight: 'var(--ui3-type-body-medium-strong-fontweight)', fontSize: 'var(--ui3-type-body-medium-fontsize)',
-            cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-            width: '100%'
-          }}
         >
-          {getCreateButtonText(false, count, lang)}
+          {justCreated ? '✓ ' + t.success : getCreateButtonText(false, count, lang)}
         </button>
       </div>
 
@@ -61,17 +59,13 @@ export const ResultsSection: FC<ResultsSectionProps> = ({
           <span style={{ fontSize: 'var(--ui3-type-body-small-fontsize)', color: 'var(--ui3-text-secondary)', marginLeft: '4px' }}>{t.px}</span>
         </div>
         <button
+          className="btn-secondary"
           onClick={() => onCreateFrame(true)}
-          style={{
-            backgroundColor: 'transparent', color: 'var(--ui3-text)',
-            border: '1px solid var(--ui3-border-strong)', padding: '0 12px', height: '32px', borderRadius: 'var(--ui3-size-radius-radius-medium, 5px)', fontWeight: 'var(--ui3-type-body-medium-strong-fontweight)', fontSize: 'var(--ui3-type-body-medium-fontsize)',
-            cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-            width: '100%'
-          }}
         >
           {getCreateButtonText(true, count, lang)}
         </button>
       </div>
-    </section>
+
+    </div>
   );
 };

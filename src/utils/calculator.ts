@@ -7,17 +7,21 @@ export function parseInput(val: string): number | null {
 }
 
 export const formatOutput = (num: number): string => {
-  let str = (Math.round(num * 10) / 10).toString();
-  return str.replace('.', ',');
+  return Math.round(num).toString();
 };
 
 export function mmToPx(mm: number, ppi: number): number {
   return (mm / 25.4) * ppi;
 }
 
-export function calculateGross(widthMm: number, heightMm: number, bleedMm: number, ppi: number) {
-  const grossWidthMm = widthMm + bleedMm * 2;
-  const grossHeightMm = heightMm + bleedMm * 2;
+export function calculateGross(
+  widthMm: number,
+  heightMm: number,
+  bleed: { top: number; bottom: number; inside: number; outside: number },
+  ppi: number
+) {
+  const grossWidthMm = widthMm + bleed.inside + bleed.outside;
+  const grossHeightMm = heightMm + bleed.top + bleed.bottom;
   return {
     widthPx: mmToPx(grossWidthMm, ppi),
     heightPx: mmToPx(grossHeightMm, ppi)
