@@ -1,3 +1,5 @@
+<a id="top" name="top"></a>
+
 # 🖨️ Print Canvas — Figma Plugin
 
 <p align="center">
@@ -8,14 +10,15 @@
   <img src="https://img.shields.io/badge/Offline-Ready-10B981?style=for-the-badge" alt="Offline Ready" />
 </p>
 
+<a id="languages" name="languages"></a>
 <p align="center">
   <b>Language / Язык:</b><br/>
-  <a href="#english">🇬🇧 English</a> &nbsp;•&nbsp; <a href="#-русский">🇷🇺 Русский</a>
+  <a href="#english">🇬🇧 English</a> &nbsp;•&nbsp; <a href="#russian">🇷🇺 Русский</a>
 </p>
 
 ---
 
-<a name="english"></a>
+<a id="english" name="english"></a>
 ## 🇬🇧 English
 
 **Print Canvas** is a professional Figma plugin built with the native **Figma UI3** design system. It automates millimeter-to-pixel math and generates prepress-ready canvas frames with customizable bleeds, margins, facing spreads, brochure fold guides, and multi-page layouts in seconds.
@@ -92,11 +95,13 @@
 
 ---
 
-<p align="right"><a href="#print-canvas--figma-plugin">⬆ Back to Top</a></p>
+<p align="right">
+  <a href="#languages">🌐 Switch Language / Выбрать язык</a> &nbsp;•&nbsp; <a href="#top">⬆ Back to Top</a>
+</p>
 
 ---
 
-<a name="-русский"></a>
+<a id="russian" name="russian"></a>
 ## 🇷🇺 Русский
 
 **Print Canvas** — профессиональный плагин для Figma, созданный на базе нативной дизайн-системы **Figma UI3**. Он избавляет от ручных расчетов и за секунды создает полиграфические фреймы с вылетами под обрез (Bleeds), полями безопасности (Safe Margins), линиями фальцовки буклетов и разворотами страниц.
@@ -173,7 +178,9 @@
 
 ---
 
-<p align="right"><a href="#print-canvas--figma-plugin">⬆ Наверх / Back to Top</a></p>
+<p align="right">
+  <a href="#languages">🌐 Выбрать язык / Switch Language</a> &nbsp;•&nbsp; <a href="#top">⬆ Наверх</a>
+</p>
 
 ---
 
