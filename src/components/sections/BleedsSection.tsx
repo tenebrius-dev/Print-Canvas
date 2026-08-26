@@ -88,7 +88,7 @@ export const BleedsSection: FC<BleedsSectionProps> = ({
     return (
       <>
         <SectionTitle>{t.step2}</SectionTitle>
-        <SectionContainer gap={12}>
+        <SectionContainer>
           <div style={{ display: 'flex', gap: '8px' }}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <GroupLabel>{t.bleeds}</GroupLabel>
@@ -118,9 +118,9 @@ export const BleedsSection: FC<BleedsSectionProps> = ({
   return (
     <>
       <SectionTitle rightAction={bleedsLockBtn}>{t.bleeds}</SectionTitle>
-      <SectionContainer gap={12}>
+      <SectionContainer>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
             <div style={{ flex: 1, minWidth: 0 }}><GroupLabel>{t.margin_top}</GroupLabel></div>
             <div style={{ width: '8px', flexShrink: 0 }} />
             <div style={{ flex: 1, minWidth: 0 }}><GroupLabel>{t.margin_bottom}</GroupLabel></div>
@@ -191,7 +191,7 @@ export const BleedsSection: FC<BleedsSectionProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
             <div style={{ flex: 1, minWidth: 0 }}><GroupLabel>{t.margin_top}</GroupLabel></div>
             <div style={{ width: '8px', flexShrink: 0 }} />
             <div style={{ flex: 1, minWidth: 0 }}><GroupLabel>{t.margin_bottom}</GroupLabel></div>

@@ -105,7 +105,7 @@ export const SizeSection: FC<SizeSectionProps> = ({
   return (
     <>
       <SectionTitle rightAction={langSwitcher}>{t.step1}</SectionTitle>
-      <SectionContainer gap={12}>
+      <SectionContainer>
         
         <FigmaDropdown
           options={categoryOptions}
@@ -146,7 +146,7 @@ export const SizeSection: FC<SizeSectionProps> = ({
         </div>
 
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <GroupLabel>{t.width}</GroupLabel>
             </div>
