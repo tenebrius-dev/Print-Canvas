@@ -49,6 +49,9 @@ export const PagesSection: FC<PagesSectionProps> = ({
               label={t.count}
               unit={countUnit}
               value={pagesCount}
+              min={1}
+              max={100}
+              step={1}
               onChange={onPagesCountChange}
               disabled={disabled}
             />

@@ -14,7 +14,7 @@ interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChan
   disabled?: boolean;
 }
 
-export const Input: FC<InputProps> = ({ label, unit, unitOverlay, paddingRight, value, onChange, onBlur, onFocusStateChange, error, disabled, ...props }) => {
+export const Input: FC<InputProps> = ({ label, unit, unitOverlay, paddingRight, value, onChange, onBlur, onFocusStateChange, error, disabled, min = 0, step = 'any', ...props }) => {
   const [isFocused, setIsFocused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -84,7 +84,17 @@ export const Input: FC<InputProps> = ({ label, unit, unitOverlay, paddingRight, 
       <input
         type="number"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        min={min}
+        step={step}
+        disabled={disabled}
+        onChange={(e) => {
+          const input = e.currentTarget;
+          if (input.value !== '' && (
+            !Number.isFinite(input.valueAsNumber) ||
+            input.validity.rangeUnderflow || input.validity.rangeOverflow || input.validity.stepMismatch
+          )) return;
+          onChange(input.value);
+        }}
         onFocus={(e) => {
           setIsFocused(true);
           if (onFocusStateChange) onFocusStateChange(true);
@@ -95,6 +105,7 @@ export const Input: FC<InputProps> = ({ label, unit, unitOverlay, paddingRight, 
         }}
         onBlur={() => {
           setIsFocused(false);
+          if (value === '' && Number(min) > 0) onChange(String(min));
           if (onFocusStateChange) onFocusStateChange(false);
           if (onBlur) onBlur();
         }}

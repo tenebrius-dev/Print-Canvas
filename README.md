@@ -27,7 +27,7 @@
 
 - 📏 **Extensive Print Preset Library:**
   - **ISO Standards:** Full ISO A (A1–A6), ISO B (B1–B6), and ISO C (C3–C6 Envelopes).
-  - **Business Cards:** Standard (90×50 mm), Euro (85×55 mm), and US (88.9×50.8 mm).
+  - **Business Cards:** Standard (90×50 mm), Euro (85×55 mm), and US (89×51 mm).
   - **Flyers & Postcards:** A6, A5, DL, Square (148×148 mm), and Postcard (105×148 mm).
   - **Booklets & Folded Brochures:** Multi-page booklets, Bi-fold, and Tri-fold spreads with automatic fold guidelines.
   - **Custom Dimensions:** Freely scale dimensions with a proportional aspect ratio lock.
@@ -110,7 +110,7 @@
 
 - 📏 **Большая библиотека пресетов:**
   - **Стандарты ISO:** Серии ISO A (A1–A6), ISO B (B1–B6) и ISO C (конверты C3–C6).
-  - **Визитки:** Стандарт (90×50 мм), Евро (85×55 мм) и США (88.9×50.8 мм).
+  - **Визитки:** Стандарт (90×50 мм), Евро (85×55 мм) и США (89×51 мм).
   - **Листовки и открытки:** А6, А5, Евро (DL), Квадрат (148×148 мм) и Открытка (105×148 мм).
   - **Буклеты и брошюры:** Многостраничные издания, книжки, евробуклеты (гармошка, окно, улитка) с автоматическими направляющими фальца.
   - **Кастомные размеры:** Свободный ввод размеров с блокировкой пропорций (Aspect Ratio Lock).

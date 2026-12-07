@@ -46,7 +46,8 @@ export function usePluginState() {
   const mFoldNum = parseInput(marginFold) ?? mNum;
   const dpiNum = parseInput(dpi) || 300;
 
-  const displayWNum = facingPages ? wNum * 2 : wNum;
+  const isBooklet = preset ? PRESETS[preset].category === 'BOOKLETS' : false;
+  const displayWNum = facingPages && !isBooklet ? wNum * 2 : wNum;
   const { widthPx: netW, heightPx: netH } = calculateNet(displayWNum, hNum, dpiNum);
   
   const currentBleeds = {
@@ -90,12 +91,13 @@ export function usePluginState() {
     if (matchedPreset) {
       setOrientation(matchedOrientation);
     }
-  }, [wNum, hNum]);
+  }, [wNum, hNum, preset]);
 
 
   const handlePresetClick = (p: Preset) => {
     if (!p) return;
     const config = PRESETS[p];
+    const categoryChanged = !preset || PRESETS[preset].category !== config.category;
 
     // Natural category orientations: Business Cards and Booklets default to landscape.
     // Postcards, ISO A, and Flyers default to portrait.
@@ -106,13 +108,13 @@ export function usePluginState() {
 
     setOrientation(defaultOrientation);
 
-    if (defaultOrientation === 'landscape') {
-      setWidth(Math.max(config.width, config.height).toString());
-      setHeight(Math.min(config.width, config.height).toString());
-    } else {
-      setWidth(Math.min(config.width, config.height).toString());
-      setHeight(Math.max(config.width, config.height).toString());
-    }
+    const presetWidth = defaultOrientation === 'landscape'
+      ? Math.max(config.width, config.height) : Math.min(config.width, config.height);
+    const presetHeight = defaultOrientation === 'landscape'
+      ? Math.min(config.width, config.height) : Math.max(config.width, config.height);
+    setWidth(presetWidth.toString());
+    setHeight(presetHeight.toString());
+    setRatio(presetWidth / presetHeight);
 
     const bStr = config.bleed.toString();
     setBleed(bStr);
@@ -128,17 +130,29 @@ export function usePluginState() {
     setMarginOutside(mStr);
     setMarginFold((config.marginFold ?? config.margin).toString());
     setPreset(p);
+    if (categoryChanged) {
+      setFirstPageSingle(false);
+    }
 
     if (config.category === 'BOOKLETS') {
-      setFacingPages(true);
-      setPagesCount('2');
+      if (categoryChanged) setFacingPages(true);
+      if (categoryChanged || facingPages) {
+        setPagesCount('2');
+        setAutoSetPagesCount(true);
+      }
     } else if (config.category === 'BROCHURES') {
-      setFacingPages(true);
-      if (parseInt(pagesCount) < (firstPageSingle ? 3 : 2)) {
-        setPagesCount(firstPageSingle ? '3' : '2');
+      if (categoryChanged) setFacingPages(true);
+      const minimumPages = !categoryChanged && firstPageSingle ? 3 : 2;
+      if ((categoryChanged || facingPages) && parseInt(pagesCount) < minimumPages) {
+        setPagesCount(String(minimumPages));
         setAutoSetPagesCount(true);
       }
     } else {
+      if (categoryChanged) {
+        setFacingPages(false);
+        if (autoSetPagesCount) setPagesCount('1');
+        setAutoSetPagesCount(false);
+      }
       setBleedsLinked(true);
       setMarginsLinked(true);
     }
@@ -330,7 +344,6 @@ export function usePluginState() {
         : ` + bleeds ${bTopNum}/${bBottomNum}/${bInsideNum}/${bOutsideNum}`;
     const bleedPx = bNum * dpiNum / 25.4;
 
-    const isBooklet = preset ? PRESETS[preset]?.category === 'BOOKLETS' : false;
     const bookletType = isBooklet ? preset : null;
     const safePagesCount = Math.max(1, Math.min(100, parseInt(pagesCount) || 1));
 
