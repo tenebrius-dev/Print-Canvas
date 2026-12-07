@@ -97,6 +97,65 @@ describe('category changes', () => {
   });
 
   it.each([
+    ['A4', 'A5'],
+    ['BROCHURE_A4', 'BROCHURE_A5'],
+  ] as const)('preserves spread, cover, page count and DPI after a custom size in %s', (previous, next) => {
+    const { result } = renderHook(usePluginState);
+    act(() => result.current.handlePresetClick(previous));
+    act(() => result.current.setDpi('150'));
+    act(() => result.current.handleFacingPagesChange(true));
+    act(() => result.current.handleFirstPageSingleChange(true));
+    act(() => result.current.handleWidthChange('220'));
+    expect(result.current.preset).toBeNull();
+
+    act(() => result.current.handlePresetClick(next));
+    expect(result.current.facingPages).toBe(true);
+    expect(result.current.firstPageSingle).toBe(true);
+    expect(result.current.pagesCount).toBe('3');
+    expect(result.current.dpi).toBe('150');
+  });
+
+  it('preserves a disabled booklet spread after entering a custom size', () => {
+    const { result } = renderHook(usePluginState);
+    act(() => result.current.handlePresetClick('BOOKLET_HALF'));
+    act(() => result.current.handleFacingPagesChange(false));
+    act(() => result.current.handleWidthChange('300'));
+    expect(result.current.preset).toBeNull();
+
+    act(() => result.current.handlePresetClick('BOOKLET_TRI'));
+    expect(result.current.facingPages).toBe(false);
+    expect(result.current.pagesCount).toBe('1');
+  });
+
+  it('remembers an auto-detected category when subsequent dimensions are custom', () => {
+    const { result } = renderHook(usePluginState);
+    act(() => result.current.toggleLink());
+    act(() => result.current.handleWidthChange('90'));
+    act(() => result.current.handleHeightChange('50'));
+    expect(result.current.preset).toBe('BC_STD');
+    act(() => result.current.handleFacingPagesChange(true));
+    act(() => result.current.handleWidthChange('91'));
+    expect(result.current.preset).toBeNull();
+
+    act(() => result.current.handlePresetClick('BC_EURO'));
+    expect(result.current.facingPages).toBe(true);
+    expect(result.current.pagesCount).toBe('2');
+  });
+
+  it('still resets spread and cover settings when leaving a category after a custom size', () => {
+    const { result } = renderHook(usePluginState);
+    act(() => result.current.handleFacingPagesChange(true));
+    act(() => result.current.handleFirstPageSingleChange(true));
+    act(() => result.current.handleWidthChange('220'));
+    expect(result.current.preset).toBeNull();
+
+    act(() => result.current.handlePresetClick('BC_STD'));
+    expect(result.current.facingPages).toBe(false);
+    expect(result.current.firstPageSingle).toBe(false);
+    expect(result.current.pagesCount).toBe('1');
+  });
+
+  it.each([
     ['BOOKLET_HALF', 'BOOKLET_TRI'],
     ['BROCHURE_A4', 'BROCHURE_A5'],
   ] as const)('preserves a manually disabled spread when switching from %s to %s', (previous, next) => {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { Lang, Preset, Orientation } from '../types';
 import { PRESETS } from '../types';
 import { parseInput, formatOutput, calculateNet, calculateGross } from '../utils/calculator';
@@ -6,6 +6,8 @@ import { dict } from '../i18n';
 
 export function usePluginState() {
   const [preset, setPreset] = useState<Preset>('A4');
+  // Custom dimensions clear the preset, but keep the last selected category.
+  const categoryRef = useRef(PRESETS.A4.category);
   const [orientation, setOrientation] = useState<Orientation>('portrait');
   const [width, setWidth] = useState('210');
   const [height, setHeight] = useState('297');
@@ -89,6 +91,7 @@ export function usePluginState() {
     }
     setPreset(matchedPreset);
     if (matchedPreset) {
+      categoryRef.current = PRESETS[matchedPreset].category;
       setOrientation(matchedOrientation);
     }
   }, [wNum, hNum, preset]);
@@ -97,7 +100,8 @@ export function usePluginState() {
   const handlePresetClick = (p: Preset) => {
     if (!p) return;
     const config = PRESETS[p];
-    const categoryChanged = !preset || PRESETS[preset].category !== config.category;
+    const categoryChanged = categoryRef.current !== config.category;
+    categoryRef.current = config.category;
 
     // Natural category orientations: Business Cards and Booklets default to landscape.
     // Postcards, ISO A, and Flyers default to portrait.
